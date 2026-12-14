@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact prefix-code frontier for hash-based signature encoding: Kraft bound, minimum maximum and total length, balanced equality law (formal)",
+  "claim": "Contribution.result (core Lean, imports []): for every prefix-free list C of binary codewords (the encoding layer of a hash-based signature: WOTS+C digit vectors, FORS index tuples, or any finite codeword set streamed without separators), five exact statements. (1) Kraft bound in integer form: if every codeword has length at most L then sum over c in C of 2^(L-|c|) <= 2^L. (2) Maximum-length floor: N codewords with lengths at most m force N <= 2^m. (3) Attainment: every N <= 2^m is realized by a prefix-free code with all lengths at most m. (4) Total-length floor with equality classification: if 2^(m-1) < N <= 2^m and all lengths are at most m, then sum of lengths + (2^m - N) >= N*m, and equality holds only if every length is m or m-1, exactly 2^m - N codewords have length m-1, and the Kraft sum is exactly 2^m (the code is complete). (5) Attainment: the balanced code with 2^m - N words of length m-1 and the rest of length m realizes the total-length floor exactly. Variable-length prefix encoding of signature codewords therefore cannot beat these floors: the saving over fixed m-bit encoding is at most 2^m - N bits in total, attained exactly by the balanced complete codes.",
+  "novelty": "New structural family for this track: prefix-code (uniquely decodable streaming) encoding frontier for signature codeword sets. Three-gate sweep 2026-12-15: 713 credited research-branch slugs, 288 pqsig bricks, 739 open and 794 merged PR titles: prefix-code, entropy-coding, arithmetic-coding and source-coding appear nowhere. Credited byte/gas floors are fixed-length parameter floors for specific schemes; the variable-length question for the whole codeword set -- how much total length a prefix code can save over fixed-length encoding, and exactly which codes attain the saving -- is classified here for the first time on the track, with the equality case pinned to balanced complete codes.",
+  "prior_art": [
+    {
+      "reference": "L. G. Kraft, A device for quantizing, grouping, and coding amplitude modulated pulses, MIT thesis 1949; B. McMillan, The basic theorems of information theory, Ann. Math. Statist. 1956",
+      "relationship": "Classical Kraft-McMillan inequality for uniquely decodable codes over a probability alphabet. No machine-checked integer-form frontier, no minimum-total-length classification with balanced equality case, and no signature-encoding formulation is given there; the present result is the exact finite frontier with attainment, in core Lean."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged PR #1169, exact variable-length encoding law for the WOTS+C grinding counter (LEB128/gamma/Rice)",
+      "relationship": "Variable-length encoding of a single counter value with a known distribution; not a prefix code over the signature codeword set, no Kraft bound, no total-length floor or equality classification."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #1781, Padme length-bucket frontier for variable-length PQ signature bundles",
+      "relationship": "Length-hiding bucket padding of whole signature bundles (privacy overhead), the opposite direction: it adds padding to hide length, whereas here the exact minimum total encoded length and its attainers are classified."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited fixed-length byte/gas floor line (fors-byte-floor, all-radix-signature-size-floors and successors)",
+      "relationship": "Fixed-length parameter floors for specific schemes (FORS/WOTS+C/SPHINCS- regimes). Whether variable-length prefix encoding can beat the fixed-length floor, by how much in total, and exactly when, is not addressed there."
+    }
+  ],
+  "research_direction": "Hash-based signature encodings: exact prefix-code (variable-length streaming) frontier for signature codeword sets",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Kraft%E2%80%93McMillan_inequality",
+        "title": "Kraft-McMillan inequality",
+        "authors": [
+          "Leon G. Kraft",
+          "Brockway McMillan"
+        ],
+        "relationship": "Classical inequality whose exact finite frontier (floors, equality classification, attainment) is formalized here for signature codeword encoding.",
+        "priority_evidence": "Priority/novelty sweep 2026-12-15: 713 credited slugs on the post-quantum-signatures research branch, 288 pqsig bricks in the bricks index, 739 open and 794 merged PR titles were searched; prefix-code, entropy-coding, arithmetic-coding and source-coding occur nowhere, and the nearest neighbours (merged #1169 counter encoding, open #1781 Padme buckets, credited fixed-length byte floors) do not state a Kraft bound or a total-length floor with equality classification. Classical source: Kraft 1949 / McMillan 1956 for the inequality in probabilistic form."
+      }
+    ],
+    "discovery_basis": "Three-gate sweep 2026-12-15 (713 credited slugs, 288 bricks, 739 open + 794 merged titles) found prefix/entropy/arithmetic/source coding entirely absent while fixed-length byte floors are saturated; the variable-length encoding frontier is the missing exact classification."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/prefix-code-signature-encoding-exact-frontier.json",
+    "reproduce": "Core Lean 4.36.0, imports []: extract artifact source and run lean --trust=0; exit 0, #print axioms Contribution.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Chose the prefix-code encoding family after a three-gate sweep, designed the integer Kraft frontier with balanced equality classification, proved all five statements in core Lean, and verified locally with exact axioms."
+  },
+  "limitations": "Encoding-layer classification for a finite codeword set with prefix-free (streaming) decoding; it does not model a specific scheme's codeword distribution, expected length under a message distribution, uniquely decodable non-prefix codes (McMillan converse direction), or byte-alignment/EIP-7623 calldata pricing of the encoded stream."
+}

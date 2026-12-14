@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS verifier first-failure taxonomy: exact acceptance iff, codeword-first precedence, root-mismatch dichotomy (0 hypotheses)",
+  "claim": "For the pinned EthLib@7e6e4b91 leanXMSS verifier (LeanXmss.Verification.verifyFields over an arbitrary Keccak-state permutation in the identity monad, hence in particular the deployed Keccak-f[1600] verifier), acceptance holds iff the one-time leaf recovers and its authentication-path fold equals the public-key root; the recovered leaf is absent iff the message digest is not a target-sum codeword (digit sum 133); rejection holds iff exactly one of two disjoint causes fires: the codeword check fails first, or the leaf recovers but the folded root differs from the public-key root. Codeword failure masks everything downstream: with an invalid digest, verification rejects for every choice of chain values, authentication path, and public-key root. No hypotheses on the permutation, key, message, or signature fields.",
+  "novelty": "Swept all 463 open PR titles in this track on 2026-12-14: first-failure/precedence titles are zero; the nearest neighbour is #1330 (leanSPHINCS hypertree-walk lifecycle with acceptance iff), which characterises layer counts and root rigidity, not the rejection-cause precedence of the leanXMSS verifier. Upstream EthLib/leanVM state the verifier definition and codec bijections but no rejection taxonomy: this is the first exact dichotomy of why a leanXMSS signature is rejected, with the masking direction (codeword failure makes chain values, path, and root irrelevant) proved for all downstream fields, which is the boundary a node implementer needs to order checks and to know that no third rejection cause (parse, range, or counter bound) exists at the fields level.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1330, leanSPHINCS hypertree-walk lifecycle and acceptance iff (open)",
+      "relationship": "Nearest neighbour: acceptance iff for the SPHINCS hypertree walk. This result is the leanXMSS verifier's rejection-cause taxonomy with first-failure precedence and masking, a different scheme and a different statement."
+    },
+    {
+      "reference": "ethereum/EthLib@7e6e4b91 EthLib.Cryptography.Proofs.HashSignatures and leanVM Statement.LeanXmss verifier definition",
+      "relationship": "Pinned upstream definitions this theorem is stated over; upstream proves codec bijections, not the rejection dichotomy or precedence proved here."
+    },
+    {
+      "reference": "XMSS stateful hash-based signatures, RFC 8391",
+      "relationship": "Classical XMSS setting; leanXMSS differs (WOTS+C target-sum codeword, 64 chains, height-32 tree), and the codeword-first rejection cause has no RFC 8391 analogue."
+    }
+  ],
+  "research_direction": "leanXMSS/leanSPHINCS verifier acceptance boundaries: exact rejection taxonomy and check-order precedence",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib",
+        "title": "EthLib, pinned commit 7e6e4b91 (Policy v7 stack)",
+        "authors": [
+          "ethereum"
+        ],
+        "relationship": "Pinned library exposing LeanXmss.Verification.verifyFields via EthLib.Cryptography.Proofs.HashSignatures; theorem stated directly over its definitions.",
+        "priority_evidence": "Policy v7 pin EthLib@7e6e4b91 in .open-math/open-policy.json, predates this submission."
+      }
+    ],
+    "discovery_basis": "Swept 463 open PR titles on 2026-12-14 for first-failure/precedence/rejection-taxonomy work (zero hits), read the pinned verifier definition, and proved the exact acceptance/rejection dichotomy with masking."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-verifier-first-failure-taxonomy.json",
+    "reproduce": "Lean 4.36.0, EthLib@7e6e4b91: extract artifact source, prepend import EthLib.Cryptography.Proofs.HashSignatures, run lake env lean in the EthLib workspace; #print axioms Contribution.result gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Authored the exact first-failure taxonomy theorem over the pinned leanXMSS verifier and its proof; swept open PRs for collision; no upstream code changed."
+  },
+  "limitations": "Fields-level statement over an arbitrary permutation in the identity monad: it classifies rejection causes of verifyFields exactly, but does not prove signature unforgeability, correctness of honest signing, byte-level parsing beyond the fields the verifier reads, or any gas bound. The deployed verifier is the Keccak-f[1600] instance."
+}

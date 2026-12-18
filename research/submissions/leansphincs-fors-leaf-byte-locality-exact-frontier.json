@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact byte-locality frontier of pinned leanSPHINCS FORS leaf selection: two bytes per leaf, split spectrum, influence counts (formal)",
+  "claim": "Contribution.result, anchored to pinned leanSPHINCS (imports [\"Statement.LeanSphincs\"]): the byte locality of FORS leaf selection Sphincs.digestForsLeaves, where tree kappa reads the 10 message-digest bits 10*kappa..10*kappa+9 (Sphincs.messageDigestBit, most-significant-bit first within each byte, Sphincs.messageDigestByte) of the 34-byte digest. (1) Dependence: leaf kappa is determined by exactly the two digest bytes (10*kappa)/8 and (10*kappa)/8+1: agreement on those two bytes forces equal leaves. (2) Influence classification: a byte b can change leaf kappa (some pair of digests agreeing on every other byte has different leaves) iff b=(10*kappa)/8 or b=(10*kappa)/8+1, witnessed by flipping the first resp. last bit of the leaf field. (3) Optimality: no single digest byte determines any FORS leaf, so two bytes per leaf is the exact minimum and the pinned packing attains it for all 24 leaves simultaneously. (4) Split spectrum: the field starts at bit offset 10*kappa mod 8 = 2*(kappa mod 4) in its first byte, so the two bytes contribute 8-2*(kappa mod 4) and 2+2*(kappa mod 4) bits; each of the four split types 8/2, 6/4, 4/6, 2/8 occurs for exactly 6 of the 24 trees. (5) Byte influence counts: byte b<30 influences exactly 1 FORS leaf when b mod 5 is 0 or 4 and exactly 2 otherwise; 12 bytes influence one leaf and 18 influence two, 48 leaf-byte incidences in total.",
+  "novelty": "The quantitative obstacle is that 10-bit FORS fields straddle byte boundaries at four different offsets, so neither the determining byte set nor its optimality is visible from the bit layout alone: this proves the determining set is exactly two bytes for every tree, that one byte never suffices (the exact byte-incidence minimum, attained simultaneously for all 24 leaves), the 8/2-6/4-4/6-2/8 split spectrum with six trees of each type, and the exact per-byte influence counts (12 bytes touch one leaf, 18 touch two). Three-gate sweep 2026-12-17: 827 research-branch submission slugs, 288 pqsig bricks, 492 open and 920 merged PR titles: byte-locality, byte locality, straddle, byte influence and determined-by occur nowhere; nearest neighbours are the credited H_msg digest parsing (#1128, bit layout and big-endian split), the closed parse-fiber results (#1898/#1231, 266 determining bits, fiber 64), hypertree index-block locality (open #2610) and layer-signature field locality (open #2389), none of which gives a determining-byte set, a one-byte impossibility, a split spectrum or per-byte influence counts for digestForsLeaves.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged PR #1128, leanSPHINCS H_msg digest parsing: truncation bytes, MSB-first bits, big-endian split, index and FORS leaves",
+      "relationship": "Establishes the bit layout of the digest parse. It does not determine which bytes determine each FORS leaf, prove one byte insufficient, or count split types and per-byte influence."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PRs #1898 and #1231, MessageDigest parse fiber exactly 64 / 266 of 272 bits used",
+      "relationship": "Counts the fiber of the joint (FORS leaves, index) parse. A fiber count does not give per-leaf determining byte sets, byte-incidence optimality, or influence distribution over bytes."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #2610, hypertree index-block nesting/locality law; open PR #2389, layer signature layout field locality",
+      "relationship": "Locality of hypertree index blocks and of signature byte layout respectively. Neither concerns digest byte dependence of FORS leaf selection."
+    }
+  ],
+  "research_direction": "Hash-based signature digest parsing: exact byte locality and influence distribution of FORS leaf selection",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baa/formal/Statement/LeanSphincs.lean",
+        "title": "leanSPHINCS statement (Statement.LeanSphincs)",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned upstream definitions anchored to pointwise: Sphincs.digestForsLeaves, Sphincs.messageDigestBit, Sphincs.messageDigestByte, Sphincs.forsLeafOfNat and Sphincs.forsTreeHeight = 10 define the deployed FORS leaf selection whose byte locality is classified here.",
+        "priority_evidence": "Three-gate sweep 2026-12-17: 827 research-branch submission slugs, 288 pqsig bricks, 492 open and 920 merged PR titles searched for byte-locality, byte locality, straddle, byte influence, determined-by, digestForsLeaves and messageDigestBit; no determining-byte, split-spectrum or influence-count result occurs, nearest neighbours #1128 (merged parsing), #1898/#1231 (closed parse fiber), #2610/#2389 (open locality of other layers)."
+      }
+    ],
+    "discovery_basis": "The 10-bit FORS fields start at bit offsets 0,2,4,6 within a byte, so each field straddles exactly two bytes; proving both bytes sharp, one byte impossible, and counting split types and per-byte influence gives the exact byte-incidence frontier of the pinned parse."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-fors-leaf-byte-locality-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 with bundle imports [\"Statement.LeanSphincs\"] (imports in the bundle JSON, not in source): prepend that import to the artifact source and run lean --trust=0 in the pinned EthLib/LeanVM environment; exit 0, #print axioms Contribution.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Chose the FORS leaf byte-locality frontier after a three-gate sweep, designed the dependence/influence/optimality/split-spectrum/influence-count package anchored to Sphincs.digestForsLeaves and Sphincs.messageDigestBit/Byte, proved all statements, and verified locally with exact axioms."
+  },
+  "limitations": "Byte locality of the FORS leaf selection layer only: dependence is measured in whole digest bytes of the 34-byte message digest, not bits, hash evaluations, or the index field (bytes 30-33, whose masked top bits are the closed parse-fiber results). Influence means existence of a digest pair differing only in that byte with different leaves; it is not a probability under the hash output distribution."
+}

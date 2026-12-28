@@ -1,0 +1,87 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Chose the three-key authentication-path node union of pinned leanXMSS after a three-gate sweep (avoiding the codeword-statistic spectrum family and the two-index hypertree sibling reserve), derived the exact 35..95 frontier (level 0 contributes 3 distinct siblings, level 1 at least 2, every level at least 1, level 31 at most 2; keys 0, 2^s, 2^t attain 34+s+t), proved bounds and full attainability, and verified locally in assembled form with exact axioms.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "claim": "Contribution.result, anchored to pinned leanXMSS (imports [\"Statement.LeanXmss\"]). For three distinct leaf indices a, b, c : LeanXmss.LeafIndex, let U be the number of distinct authentication-path sibling nodes across the three signatures, summed over the logLifetime = 32 levels: at level l the sibling node index of a key x is (x.val / 2^l) XOR 1, and U counts distinct such indices per level. Then 35 <= U <= 95, and every K with 35 <= K <= 95 is attained by some three distinct leaf indices. So three leanXMSS signatures carry 96 path digests of which between 35 and 95 are distinct nodes: batch path deduplication saves between 1 and 61 digests, both extremes and every intermediate value sharp (minimum at clustered keys 0,1,2; maximum at spread keys 0, 2^30, 2^31).",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanxmss-triple-authpath-node-union-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0 with bundle imports [\"Statement.LeanXmss\"] (imports in the bundle JSON, not in source): prepend those imports to the artifact source and run lean --trust=0 in the pinned EthLib/LeanVM environment; exit 0, #print axioms Contribution.result gives propext, Classical.choice, Quot.sound. Assembled form (import Init + imports + namespace wrapper + source) also verified exit 0 with the same axioms."
+  },
+  "kind": "lemma",
+  "limitations": "Counts distinct sibling node positions (level, node index) of three distinct leanXMSS leaf indices, not digest values: equal digests at distinct positions are counted separately, and hash collisions are out of scope. The frontier is for exactly three keys at the pinned height 32; it does not give the q-key union law for general q, nor a multiproof encoding or verifier implementation.",
+  "novelty": "Batch verification of hash-based signatures deduplicates shared authentication-path nodes, but the exact deduplication range for the pinned leanXMSS tree was not classified. The obstruction is two-sided: clustering three keys cannot push the union below 35 because level 0 always has three distinct siblings and level 1 at least two (three distinct keys cannot lie in one pair), while spreading cannot exceed 95 because the top level has only two possible siblings. The attainability family 0, 2^s, 2^t realizes 34+s+t, so the spectrum is a full interval with no gaps. This is a structural XMSS path-geometry result: it uses no codeword digit statistics (the family rejected at #3364/#3787/#4137) and is not the two-index leanSPHINCS hypertree shared-sibling count (three keys, one 32-level tree, union rather than pairwise sharing).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4529 (open), exact leaf partition by an XMSS authentication path: unique sibling subtree, 2^s leaves each",
+      "relationship": "Partitions the other leaves by the sibling subtree of one key's path. One key's partition does not count distinct sibling nodes in the union of three keys' paths or its 35..95 range."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3941, two-leaf Merkle multiproof helpers exact: h+level-2 by LCA level",
+      "relationship": "Counts multiproof helpers for two leaves of a generic Merkle tree. Two leaves and helpers are not three pinned leanXMSS keys and their full path-node union with attainability."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2409 (open), EthLib Merkle multiproof cut law: opened antichain plus helpers is a complete cut with Kraft equality",
+      "relationship": "Characterizes multiproof helper cuts in EthLib. It does not give the exact distinct-node count range for three leanXMSS authentication paths."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2272, XMSS aligned-batch Merkle opening frontier exact: multi-proof admits 2^10 leaves under 64KiB",
+      "relationship": "Sizes aligned batch openings under a byte budget. It does not classify the three-key path union spectrum 35..95 at height 32."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2840, exact leanXMSS authentication-path fold law: signer's treePath folds the leaf node to every level node and the root",
+      "relationship": "Proves one signer's path folds to the root. Correctness of one path does not count how many distinct nodes three paths share or attain."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research submission leansphincs-hypertree-authside-index-frontier, hypertree authentication-side frontier exact",
+      "relationship": "Classifies authentication sides of one leanSPHINCS hypertree index (heights 8/8/10). It is a different scheme geometry from three leanXMSS keys in one 32-level tree."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3090, leansphincs-fors-shared-opening-spectrum-frontier: exact FORS shared-opening spectrum",
+      "relationship": "Counts shared nodes between two FORS openings. FORS sharing does not determine the three-key leanXMSS path-node union."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #5406 (merged, credited 150), exact shared authentication siblings of two pinned leanSPHINCS hypertree indices",
+      "relationship": "Counts siblings shared by exactly two hypertree indices in leanSPHINCS. It does not count the distinct-node union of three leanXMSS keys' full authentication paths or its exact 35..95 spectrum with attainability."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "At level l the sibling index (x.val / 2^l) XOR 1 is injective in the prefix x.val / 2^l, so per-level distinct siblings equal distinct prefixes. Level 0: three distinct keys give 3. Level 1: at least 2, since three distinct keys cannot share one pair prefix. Every level: at least 1. Level 31: prefixes lie in {0,1}, so at most 2; other levels at most 3. Hence 32+2+1=35 <= U <= 31*3+2=95. Keys 0, 2^s, 2^t (s<t<=31) have per-level counts 3 for l<=s, 2 for s<l<=t, 1 for l>t, totalling 34+s+t, and s+t ranges over 1..61, attaining every value 35..95.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "priority_evidence": "Three-gate sweep 2026-12-25: research branch recursive tree 2914 entries, no slug containing triple-authpath/authpath-node-union/three-auth-path/path-node-union (triple slugs are triple-signature-max-exposure and three-worker-chain-work-tripartition, different objects); GitHub issue search exact slug 0, triple authpath node union 0, three signatures path deduplication 35 95 only unrelated hits, open authentication-path distinct nodes nearest #4611/#2409 multiproof helpers, open authpath union 0.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baa/formal/Statement/LeanXmss.lean",
+        "relationship": "Pinned upstream definitions anchored to: LeanXmss.LeafIndex (Fin lifetime, lifetime = 2^logLifetime) and LeanXmss.logLifetime = 32 define the leaf indices and 32 authentication-path levels whose sibling nodes are counted; treePath uses sibling index (key.val / 2^level) XOR 1.",
+        "title": "leanXMSS statement (Statement.LeanXmss)"
+      },
+      {
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "priority_evidence": "RFC 8391 specifies XMSS authentication paths (one sibling node per tree level) that leanXMSS instantiates at height 32; the three-gate sweep above found no prior three-key path-node union frontier in this track.",
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391",
+        "relationship": "Background standard for the XMSS authentication-path structure whose pinned leanXMSS instance is classified here.",
+        "title": "RFC 8391, XMSS: eXtended Merkle Signature Scheme"
+      }
+    ]
+  },
+  "research_direction": "leanXMSS authentication-path geometry: exact three-key path-node union frontier",
+  "schema_version": 3,
+  "title": "Exact three-key leanXMSS authentication-path node union: 35..95 distinct siblings, full spectrum (formal)"
+}

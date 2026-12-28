@@ -1,0 +1,88 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Chose the FORS forest-shape price frontier of pinned leanSPHINCS after a three-gate sweep (avoiding the codeword-statistic spectrum family and hypertree/authpath sharing forms), computed the exact byte-versus-signer-node price interval where the pinned 24x10 shape is the unique minimizer, identified the neighbouring regimes (20x12 below, 30x8 above) and endpoint ties, proved all five components by a finite height case split plus a node-term tail bound, and verified locally in assembled form with exact axioms.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "claim": "Contribution.result, anchored to pinned leanSPHINCS (imports [\"Statement.LeanSphincs\"]). For a FORS forest shape of k trees of height a with at least the pinned forsTreeCount*forsTreeHeight = 240 leaf-selection bits (k*a >= 240), write B = 16*k*(a+1) for its opening bytes and N = k*(2^(a+1)-1) for its signer tree-node count; the pinned shape (24,10) has B = forsOpeningByteCount = 4224 and N = 49128. Exact price frontier in bytes per signer node: at price 1/2000 the unique minimizer of B + p*N is (20,12); at price 1/1000 the unique minimizer is the pinned (24,10); at price 1/200 the unique minimizer is (30,8). Moreover the pinned shape is the unique minimizer for every rational price p with 16/28673 < p < 16/5633, and both endpoints are sharp: at p = 16/28673 the (20,12) shape ties the pinned cost, and at p = 16/5633 the (30,8) shape ties it. So the deployed 24x10 FORS shape is priced-optimal exactly on that open interval, with named neighbouring optima on both sides.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leansphincs-fors-shape-price-frontier-exact.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0 with bundle imports [\"Statement.LeanSphincs\"] (imports in the bundle JSON, not in source): prepend those imports to the artifact source and run lean --trust=0 in the pinned EthLib/LeanVM environment; exit 0, #print axioms Contribution.result gives propext, Classical.choice, Quot.sound. Assembled form (import Init + imports + namespace wrapper + source) also verified exit 0 with the same axioms."
+  },
+  "kind": "lemma",
+  "limitations": "The frontier prices exactly two quantities of a uniform FORS forest shape (k trees of one height a): opening bytes 16*k*(a+1) and signer tree nodes k*(2^(a+1)-1), subject to k*a >= 240 leaf-selection bits. It is not a security proof: FORS forgery probability, hypertree layers, WOTS+C chain costs, gas, and non-uniform tree heights are outside the priced model, and the price p is an abstract byte-per-node exchange rate, not a measured hardware cost.",
+  "novelty": "Signature-size work on this track fixes a byte or hash budget and optimizes inside it; here the exchange rate itself is the variable. The pinned 24x10 shape is shown to be the unique cost minimizer exactly for byte-per-signer-node prices in the open interval (16/28673, 16/5633), with the two binding neighbours identified: deeper 20x12 forests win below the interval (fewer bytes, more signer nodes) and shallower 30x8 forests win above it (more bytes, fewer nodes), each tying exactly at its endpoint. Three sample prices (1/2000, 1/1000, 1/200) exhibit the three regimes with unique minimizers. This is a structural FORS shape result: no codeword digit statistics (the family rejected at #3364/#3787/#4137) and no authentication-path sharing count.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4064 (closed), exact FORS byte/node-budget optimum: pinned 24x10 uniquely maximises 240 bits under 4224 bytes and 50,000 signer nodes",
+      "relationship": "Closest neighbour: a two-budget feasibility optimum at the pinned point. It does not price bytes against signer nodes, give the price interval where 24x10 is the unique minimizer, or name the neighbouring optima (20,12) and (30,8) with endpoint ties."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1969 (closed), FORS height-profile joint Pareto law: balanced trees minimise signer work",
+      "relationship": "Pareto law over height profiles at fixed shape parameters. It does not vary the uniform shape (k,a) under k*a >= 240 or classify minimizers by byte-per-node price."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2542 (open), FORS tree-split frontier with EthLib Bytes32 encoding and Pareto step",
+      "relationship": "Tree-split encoding frontier for a fixed FORS instance. It does not give the shape price interval or the three price regimes proved here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #311 (open), FORS+C-only verifier-hash minima 198 at 2^16 and 218 at 2^20",
+      "relationship": "Verifier-hash minima in the SPHINCS- parameter study. Verifier hashes at fixed query counts are a different objective from opening bytes priced against signer tree nodes at 240 leaf-selection bits."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #835 (closed), FORS+C last-tree omission: exact byte/hash savings and grinding count",
+      "relationship": "Savings from omitting the last FORS tree under grinding. Omission savings do not classify uniform-shape minimizers over a price interval."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research submission hypertree-balanced-leaf-cost, universal optimality of balanced split-height hypertrees",
+      "relationship": "Balanced layer-height optimality for hypertree leaf cost. Layer splits of a fixed total height are a different variable from FORS forest shape (k,a) priced by bytes versus signer nodes."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research submission split-height-hypertree, split-height hypertree frontier",
+      "relationship": "Hypertree height-split frontier. It does not address FORS opening bytes, signer tree nodes, or the price interval for the pinned 24x10 shape."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4137, bitwise AND/OR/XOR spectrum of pinned leanSPHINCS/leanXMSS codewords (merit-rejected 2026-12-24, disclosed)",
+      "relationship": "Classified codeword digit statistics and was merit-rejected; this result deliberately leaves that family and prices FORS forest shapes instead."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "For shape (k,a) with k*a >= 240, opening bytes B = 16*k*(a+1) decrease as trees deepen while signer nodes N = k*(2^(a+1)-1) explode, so the cost B + p*N is minimized by deeper shapes at small p and shallower shapes at large p. Evaluating the lower envelope over minimal k = ceil(240/a) gives binding neighbours (20,12) with (B,N) = (4160,163820) and (30,8) with (4320,15330) against pinned (4224,49128); equating costs gives endpoint prices 64/114692 = 16/28673 and 96/33798 = 16/5633. The Lean proof clears denominators at the two endpoints and at prices 1/2000, 1/1000, 1/200, checking heights a <= 21 case by case (omega) and pricing out a >= 22 by the node term; the open-interval statement follows by linear interpolation between the endpoint inequalities.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "priority_evidence": "Three-gate sweep 2026-12-28: research branch recursive tree 3430 entries / 1711 submission slugs, no slug containing fors-shape-price/shape-price/fors-price (fors-stateless-price and fors-budgets are different objects); GitHub issue search FORS price frontier signer nodes bytes, FORS shape optimum price, and 49128 FORS found no same frontier (nearest #4064 budget optimum, disclosed in prior_art); open PR titles swept for FORS shape/price terms with no match.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baa/formal/Statement/LeanSphincs.lean",
+        "relationship": "Pinned upstream definitions anchored to: Sphincs.forsTreeCount = 24, Sphincs.forsTreeHeight = 10, and Sphincs.forsOpeningByteCount = 4224 fix the pinned shape, its 240 leaf-selection bits, and its opening bytes; the signer node count 24*(2^11-1) = 49128 is the full-tree node total of the pinned forest.",
+        "title": "leanSPHINCS statement (Statement.LeanSphincs)"
+      },
+      {
+        "authors": [
+          "Daniel J. Bernstein",
+          "Andreas Huelsing",
+          "Stefan Lucks",
+          "Ruben Niederhagen",
+          "Joost Rijneveld",
+          "Peter Schwabe"
+        ],
+        "priority_evidence": "The SPHINCS+ design fixes FORS parameters (k trees of height a) trading signature size against signing work; the sweep above found no prior exact price-interval classification for the pinned leanSPHINCS shape in this track.",
+        "reference": "https://sphincs.org/data/sphincs+-r3.1-specification.pdf",
+        "relationship": "Background specification for the FORS few-time signature structure whose pinned leanSPHINCS shape (24 trees, height 10) is priced here.",
+        "title": "SPHINCS+ specification"
+      }
+    ]
+  },
+  "research_direction": "leanSPHINCS FORS forest shape: exact byte-versus-signer-node price frontier",
+  "schema_version": 3,
+  "title": "Exact FORS shape price frontier: pinned leanSPHINCS 24x10 uniquely optimal for prices in (16/28673, 16/5633) (formal)"
+}

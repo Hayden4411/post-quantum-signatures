@@ -1,0 +1,88 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Chose the hypertree top-cache amortization frontier of pinned leanSPHINCS after a three-gate sweep (avoiding the codeword-statistic spectrum family, the credited hypertree shared-sibling claim, the in-judgment triple-authpath claim and the FORS shape/opening reserves), computed the exact signature-count interval 2..8 where the pinned heights (8,8,10) minimize total leaf builds with the top tree built once at key generation and the bottom and middle trees rebuilt per signature, classified both endpoint ties and the neighbouring one- and nine-signature regimes, proved all five components via a balanced-split lower bound plus finite total-height cases, and verified locally in assembled form with exact axioms.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "claim": "Contribution.result, anchored to pinned leanSPHINCS (imports [\"Statement.LeanSphincs\"]). The pinned signer builds the top hypertree tree once at key generation (KeyGenerationAndSigning.keygenInternal, cached for signing) and rebuilds the bottom and middle trees at every signature (signLayer calls treeLevels below the top layer), so for layer heights (h0,h1,h2) with h0+h1+h2 = Sphincs.indexBits = 26 the hypertree leaf builds over N signatures total C(N) = 2^h2 + N*(2^h0 + 2^h1), against the pinned heights (layerHeight 0, layerHeight 1, layerHeight 2) = (8,8,10) costing 1024 + 512*N. Then: the pinned heights minimize C(N) for every N with 2 <= N <= 8, uniquely for 3 <= N <= 7; at N = 2 the minimizers are exactly (8,8,10), (8,9,9) and (9,8,9) at cost 2048; at N = 8 exactly (7,8,11), (8,7,11) and (8,8,10) at cost 5120; one signature is minimized exactly by (8,9,9), (9,8,9) and (9,9,8) at cost 1280; and nine signatures exactly by (7,8,11) and (8,7,11) at cost 5504. So the pinned split is the exact amortization optimum precisely for a key used between two and eight times, with named neighbouring optima on both sides.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leansphincs-hypertree-top-cache-amortization-frontier-exact.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0 with bundle imports [\"Statement.LeanSphincs\"] (imports in the bundle JSON, not in source): prepend those imports to the artifact source and run lean --trust=0 in the pinned EthLib/LeanVM environment; exit 0, #print axioms Contribution.result gives propext, Classical.choice, Quot.sound. Assembled form (import Init + imports + namespace wrapper + source) also verified exit 0 with the same axioms."
+  },
+  "kind": "lemma",
+  "limitations": "Counts hypertree leaf builds only: the top tree built once at key generation and the bottom and middle trees rebuilt per signature, for height triples summing to the pinned indexBits = 26. FORS openings, WOTS+C chain steps and counter search, internal Merkle node hashes (a fixed multiple of the leaf count per tree), signature bytes (invariant under the split at fixed total height), caching of bottom or middle trees across signatures, and security are outside the priced model; N is the number of signatures made under one key.",
+  "novelty": "Balanced-split results minimize the sum of 2^h over all layers for a single build, and cached-top results factor the pinned signer through key generation's tree; neither prices the top tree once against bottom and middle trees rebuilt at every signature. Here the signature count N itself is the price: the pinned heights (8,8,10) are the unique minimizer of 2^h2 + N*(2^h0 + 2^h1) exactly for 3 <= N <= 7, tie with the shallower-top splits (8,9,9)/(9,8,9) at N = 2 and with the deeper-top splits (7,8,11)/(8,7,11) at N = 8, and lose outside that interval, with the one- and nine-signature minimizers classified exactly. The obstruction is two-sided: fewer signatures favour a shallow top tree built once, more signatures favour shallow bottom and middle trees rebuilt each time. This is a structural hypertree amortization result: no codeword digit statistics (the family rejected at #3364/#3787/#4137/#4695), not the credited two-index shared-sibling count #5406, not the three-key authentication-path union rejected at #5516, and not the FORS shape price or opening-position reserves.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research submission hypertree-balanced-leaf-cost, universal optimality of balanced split-height hypertrees",
+      "relationship": "Closest neighbour: balanced heights minimize the sum of 2^h over all layers for one build, with minimizer characterization. It does not weight the top layer once against the lower layers per signature, give the signature-count interval where the pinned (8,8,10) is optimal, or classify the endpoint ties at N = 2 and N = 8."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research submission split-height-hypertree-signing-frontier, split-height hypertree exact signing frontier",
+      "relationship": "Signing hashes rebuilding every layer tree plus keygen top-tree hashes at fixed layer count and total height. Rebuilding the top tree at every signature is a different cost model from the pinned signer's cached top tree amortized over N signatures, and no pinned-height optimality interval in N is classified there."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research submission sphincs-cached-top-signer, leanSPHINCS top-tree cache factorization",
+      "relationship": "The pinned signer factors through key generation's cached top tree with an exact Keccak-f saving at the pinned heights. It does not vary the layer heights or ask for which signature counts the pinned split minimizes total leaf builds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #5406 (merged, credited 150), leanSPHINCS hypertree authentication-path shared-sibling exact frontier",
+      "relationship": "Two-index shared sibling positions of the pinned hypertree. Sibling sharing between signatures is a different quantity from signer leaf-build amortization over layer-height splits."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #5516 (closed, merit-rejected 0), leanXMSS triple authentication-path node union exact frontier",
+      "relationship": "Distinct sibling nodes across three leanXMSS signatures. Path-node union is not layer-height amortization, and the scheme and tree differ."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research submission split-height-hypertree, split-height hypertree frontier at 2^20 queries",
+      "relationship": "Unequal layer heights beating a signature-size floor in a SPHINCS- parameter study. Signature size at fixed query count is a different objective from leaf-build amortization of the pinned heights over signature count."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research submission leansphincs-one-hash-top-cache, sharp one-hash cache bound for the pinned top-layer signer",
+      "relationship": "Omitting one cached top-tree row at the pinned height 10. Cache-row omission at fixed heights does not classify height splits by signature count."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #5691 (open), leanSPHINCS top-tree cache exact joint worst-path and weighted-work frontier with bounded digest storage",
+      "relationship": "Static digest-cache placement inside the pinned height-ten top tree under slot, worst-path and weighted-work caps. It fixes the layer heights and optimizes which digests to retain; it does not vary the height split (h0,h1,h2) or classify for which signature counts N the pinned (8,8,10) minimizes total leaf builds with the top tree built once."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "For heights (h0,h1,h2) summing to 26, total leaf builds over N signatures are C(N) = 2^h2 + N*(2^h0 + 2^h1): the top tree once at key generation, the bottom and middle trees rebuilt per signature. For fixed bottom-plus-middle height s the lower term is minimized by the balanced split 2^(s/2) + 2^(s-s/2), reducing the frontier to the 27 values of s; evaluating them gives binding neighbours (8,9,9)/(9,8,9) with (top, lower) = (512, 768) and (7,8,11)/(8,7,11) with (2048, 384) against pinned (1024, 512), so equating costs gives endpoint signature counts N = 2 and N = 8, with uniqueness strictly between and the one- and nine-signature regimes classified by the same finite check. The Lean proof proves the balanced-split lower bound by strong induction on total height, checks s <= 26 case by case at N = 1, 2, 8, 9, and interpolates linearly between the endpoint inequalities for 2 <= N <= 8.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "priority_evidence": "Three-gate sweep 2026-12-28: research branch recursive tree 3508 entries / 1750 submission slugs, no slug containing amortization, top-cache-amort, hypertree-top or layer-height (nearest hypertree-balanced-leaf-cost, split-height-hypertree-signing-frontier and sphincs-cached-top-signer, disclosed in prior_art); GitHub issue search for the exact slug, hypertree amortization frontier and layerHeight 8 8 10 optimal found no same frontier; open PR titles swept for amortization terms with no match.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baa/formal/Statement/LeanSphincs.lean",
+        "relationship": "Pinned upstream definitions anchored to: Sphincs.indexBits = 26 and Sphincs.layerHeight giving the pinned heights (8,8,10); KeyGenerationAndSigning.keygenInternal builds the top tree once and signLayer rebuilds the bottom and middle trees via treeLevels at every signature, which is the cost model priced here.",
+        "title": "leanSPHINCS statement (Statement.LeanSphincs)"
+      },
+      {
+        "authors": [
+          "Daniel J. Bernstein",
+          "Andreas Huelsing",
+          "Stefan Lucks",
+          "Ruben Niederhagen",
+          "Joost Rijneveld",
+          "Peter Schwabe"
+        ],
+        "priority_evidence": "The SPHINCS+ design fixes hypertree layer heights trading key generation and signing work against signature size; the sweep above found no prior exact signature-count amortization interval for the pinned leanSPHINCS heights in this track.",
+        "reference": "https://sphincs.org/data/sphincs+-r3.1-specification.pdf",
+        "relationship": "Background specification for the hypertree structure whose pinned leanSPHINCS layer heights are priced here.",
+        "title": "SPHINCS+ specification"
+      }
+    ]
+  },
+  "research_direction": "leanSPHINCS hypertree heights: exact top-cache amortization frontier over signature count",
+  "schema_version": 3,
+  "title": "Exact leanSPHINCS hypertree top-cache amortization frontier: pinned heights (8,8,10) optimal exactly for 2 to 8 signatures (formal)"
+}

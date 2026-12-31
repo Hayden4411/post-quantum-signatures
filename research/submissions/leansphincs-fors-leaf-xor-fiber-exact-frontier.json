@@ -1,0 +1,85 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Chose the XOR of the 24 selected FORS leaf indices in pinned leanSPHINCS after a three-gate sweep avoiding seed-half and byte-position digit-sum partitions, FORS L1/shared-opening/t-intersecting neighbours and digest-split fibers; proved every XOR value below 1024 is attained by exactly 1024^23 leaf tuples via a toggle involution on tree 0 plus a sigma-fiber count, and that digestForsLeaves outputs always land below 1024.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA4Eb7bebD057b0a39Ea075C05Bd9F9e4472cC198"
+  },
+  "claim": "Contribution.result, anchored to pinned leanSPHINCS (imports [\"Statement.LeanSphincs\"]). For every message digest, the XOR of the 24 FORS leaf indices selected by Sphincs.digestForsLeaves is below 1024. Over all leaf tuples f : Sphincs.ForsTreeIndex -> Sphincs.ForsLeafIndex (24 trees of height 10), each value v < 1024 is attained by exactly 1024^23 tuples: the fiber {f // xor of the 24 leaf indices = v} has Nat.card 1024^23, so the XOR map is exactly uniform and surjective onto 0..1023.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leansphincs-fors-leaf-xor-fiber-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0 with bundle imports [\"Statement.LeanSphincs\"] (imports in the bundle JSON, not in source): prepend those imports to the artifact source and run lean --trust=0 in the pinned EthLib/LeanVM environment; exit 0, #print axioms Contribution.result gives propext, Classical.choice, Quot.sound. Assembled form (import Init + imports + artifact source) also verified exit 0 with the same axioms."
+  },
+  "kind": "lemma",
+  "limitations": "A statement about the XOR of selected FORS leaf indices over abstract leaf tuples and digestForsLeaves outputs only. It does not model hash outputs beyond the pinned digest split, FORS opening secrets or paths, hypertree layers, gas, or a parameter change; attainability is over abstract leaf tuples, not over digests produced by a fixed key and message.",
+  "novelty": "Seed-half and byte-position results partition WOTS+C chain digit sums; FORS L1, shared-opening and t-intersecting results measure leaf distance, shared path nodes and agreement capacity; digest-split results count digest fibers of the full (index, leaves) projection. None determines the distribution of the XOR of the 24 selected leaf indices. This result gives it exactly: uniform over 0..1023 with every fiber of size 1024^23, proved by an explicit toggle involution on the first tree rather than by counting digests.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #5910 (open), leanXMSS seed-half work imbalance exact frontier: even-chain digit sum 37..96, imbalance every odd 1..59",
+      "relationship": "In-judgment neighbour on this account: it partitions leanXMSS chain digit sums by seed half. This result counts FORS leaf tuples by XOR of leaf indices, a different scheme object and statistic that a digit-sum partition does not determine."
+    },
+    {
+      "reference": "Local reserve leansphincs-byte-position-digit-sum-imbalance-exact-frontier (not yet submitted), leanSPHINCS byte-position digit-sum capped simplex and imbalance spectrum",
+      "relationship": "First-depth reserve on this account: it partitions WOTS+C chain digit sums by byte position. This second-depth reserve is structurally different, counting FORS leaf tuples by XOR with uniform fibers."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #5693 (open), leanSPHINCS FORS leaf-selection L1 spectrum exact frontier",
+      "relationship": "Closest FORS leaf-tuple neighbour: it measures total leaf distance. L1 distance does not determine the XOR distribution or its exact fiber size."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #5841 (open), exact t-intersecting FORS leaf-tuple capacity 1024^(24-t)",
+      "relationship": "Counts leaf-tuple families with pairwise agreement; it does not classify tuples by XOR value or give uniform fibers."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3244 (open), leanSPHINCS FORS shared-opening spectrum frontier",
+      "relationship": "Counts shared opening path nodes between leaf selections; disjoint from the XOR statistic and its fiber count."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3704 (open), pinned leanSPHINCS digest split exact frontier: FORS leaves + index fiber exactly 64",
+      "relationship": "Counts digest fibers of the full (index, leaves) projection. That projection fiber does not determine how leaf tuples distribute over XOR values."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3666 (closed), exact FORS agreement-energy frontier",
+      "relationship": "Optimises pairwise leaf sharing over tuple families; it does not give the exact XOR fiber cardinality."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #5406 (merged, credited), shared authentication siblings of two leanSPHINCS hypertree indices",
+      "relationship": "Credited hypertree authpath neighbour on this account: shared siblings by index prefix. This result is about FORS leaf selection XOR, not hypertree paths, and is not a derivable variant of it."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Pinned leanSPHINCS has forsTreeCount = 24 FORS trees of height forsTreeHeight = 10, so a leaf tuple is 24 values below 1024 and their XOR is below 1024. Toggling the first tree's leaf by XOR with v is an involution mapping the fiber over 0 bijectively to the fiber over v, so all 1024 fibers are equal; they partition all 1024^24 tuples, hence each has exactly 1024^23 tuples.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum"
+        ],
+        "priority_evidence": "Three-gate sweep 2026-12-30: research branch tree 3786 entries / 1889 submission slugs, no slug containing fors-leaf-xor or leaf-xor-fiber; GitHub PR search FORS leaf xor fiber 1 hit (kept-pruning, different topic), digestForsLeaves xor 0 hits; code search exact slug and fors leaf xor fiber both 0. Prior art lists the eight closest neighbours with status.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baa/formal/Statement/LeanSphincs.lean",
+        "relationship": "Pinned upstream definitions anchored to: Sphincs.forsTreeCount = 24, forsTreeHeight = 10, ForsTreeIndex, ForsLeafIndex and digestForsLeaves selecting one leaf per FORS tree.",
+        "title": "leanSPHINCS statement (Statement.LeanSphincs)"
+      },
+      {
+        "authors": [
+          "Andreas Huelsing",
+          "Joost Rijneveld",
+          "Peter Schwabe"
+        ],
+        "priority_evidence": "XMSS and its WOTS+ one-time signature fix the hash-chain and Merkle-tree structure whose pinned leanSPHINCS FORS instance is counted here; the sweep above found no prior exact XOR fiber count for its leaf tuples.",
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391.txt",
+        "relationship": "Background specification for XMSS hash chains and Merkle-tree one-time signatures.",
+        "title": "XMSS: eXtended Merkle Signature Scheme (RFC 8391)"
+      }
+    ]
+  },
+  "research_direction": "leanSPHINCS FORS leaf-selection geometry: exact XOR fiber uniformity over 24 trees",
+  "schema_version": 3,
+  "title": "Exact leanSPHINCS FORS leaf XOR fiber frontier: every value 0..1023 attained by exactly 1024^23 leaf tuples (formal)"
+}
